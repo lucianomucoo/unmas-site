@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="doc">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Unmas — a calm, precise calorie and nutrition tracker for iPhone.">
-<meta name="theme-color" content="#121417">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F3F5">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#15181C">
 <title>Delete your account – Unmas</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 1024 1024'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23CD6B4C'/%3E%3Cstop offset='1' stop-color='%23A94B31'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1024' height='1024' rx='230' fill='url(%23g)'/%3E%3Cpath d='M300 317V495a212 212 0 0 0 424 0V317' fill='none' stroke='%23fff' stroke-width='118' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -160,7 +162,7 @@ details p { margin: 10px 0 0; color: var(--sub); }
 .cta .icon svg { width: 84px; height: 84px; display: block; filter: drop-shadow(0 18px 40px rgba(208,105,74,0.35)); }
 
 /* text pages */
-.page { padding: 56px 0 96px; }
+.page { padding-top: 56px; padding-bottom: 96px; } /* top / bottom only: .narrow keeps its side padding */
 .page h1 { font-size: clamp(34px, 5vw, 48px); line-height: 1.12; font-weight: 600; margin: 0 0 8px; letter-spacing: -0.025em; }
 .updated { color: var(--dim); font-size: 14px; margin: 0 0 28px; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 8px 28px; }
@@ -228,6 +230,69 @@ footer { border-top: 1px solid var(--line); padding: 64px 0 40px; font-size: 14p
 .copy { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--dim); display: flex; flex-wrap: wrap;
   gap: 12px; justify-content: space-between; }
 
+/* TEXT PAGES (legal texts, Support, Delete your account, licences; owner 2026-11-29): the app's own colours (Tomato:
+   Steel when dark, Cloud when light), following the phone's light / dark setting — also inside the app's slide-up
+   browser. The home page and the calculator keep the Titanium look (always dark). */
+html.doc { --bg: #15181C; --panel: #21252B; --raised: #2A2F36; --tile: #2A2F36; --text: #F2F2F3; --sub: #99A0AA;
+  --dim: #99A0AA; --line: #313640; --accent: #D0694A; --body: #DCDFE3; --bar: rgba(21,24,28,0.82);
+  --bar-line: rgba(255,255,255,0.06); --shadow: 0 12px 28px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.04);
+  --warn-bg: rgba(242,165,65,0.12); --warn: #F2A541; color-scheme: dark; }
+@media (prefers-color-scheme: light) {
+  html.doc { --bg: #F2F3F5; --panel: #FFFFFF; --raised: #F2F3F5; --tile: #ECEEF1; --text: #16181C; --sub: #6B7079;
+    --dim: #6B7079; --line: #E3E5E9; --accent: #B9583A; --body: #2B2E34; --bar: rgba(242,243,245,0.82);
+    --bar-line: rgba(22,24,28,0.07); --shadow: 0 1px 2px rgba(22,24,28,0.04), 0 10px 24px rgba(22,24,28,0.07);
+    --warn-bg: #FBEEDC; --warn: #8A4F0A; color-scheme: light; }
+}
+.doc a:hover { color: var(--accent); }
+.doc .topbar { background: var(--bar); border-bottom-color: var(--bar-line); }
+.doc .card, .doc .contact { border: 0; border-radius: 20px; box-shadow: var(--shadow); }
+.doc .card p, .doc .card li { color: var(--body); }
+.doc .page { padding-top: 40px; }
+/* a legal text: the short version, contents, numbered sections, a table */
+.stack { display: grid; gap: 16px; }
+.short, .toc { padding: 22px 28px; }
+.short h2, .toc h2 { font-size: 18px; font-weight: 600; margin: 0 0 12px; }
+.short ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.short li { position: relative; padding-left: 22px; }
+.short li::before { content: ""; position: absolute; left: 3px; top: 0.66em; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--sub); }
+.short p.note { margin: 14px 0 0; font-size: 14px; color: var(--sub); }
+.toc ol { list-style: none; padding: 0; margin: 0; }
+.toc li { break-inside: avoid; }
+.toc a { display: flex; gap: 10px; padding: 8px 0; text-decoration: none; color: var(--text); font-size: 16px; line-height: 1.4; }
+.toc a span, .card h2 .n { color: var(--sub); font-variant-numeric: tabular-nums; min-width: 1.4em; font-weight: 500; }
+@media (min-width: 700px) { .toc ol { columns: 2; column-gap: 32px; } }
+.card section { scroll-margin-top: 76px; }
+.card h2 .n { display: inline-block; margin-right: 8px; }
+.card section p a, .card section li a { color: inherit; }
+.tbl { margin-top: 12px; }
+.tbl table { width: 100%; border-collapse: collapse; }
+.tbl th { text-align: left; font-size: 13px; font-weight: 600; color: var(--sub); padding: 0 14px 8px 0;
+  border-bottom: 1px solid var(--line); }
+.tbl td { vertical-align: top; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); font-size: 15px;
+  line-height: 1.5; color: var(--body); overflow-wrap: anywhere; }
+.tbl tr:last-child td { border-bottom: 0; }
+.tbl td:first-child { width: 42%; }
+.tbl td b { display: block; color: var(--text); font-weight: 600; font-size: 16px; margin-bottom: 2px; }
+@media (max-width: 640px) {
+  /* phones: each row becomes a small block — what, then "Why" and "How long we keep it" with their names */
+  .tbl thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .tbl tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .tbl tr:last-child { border-bottom: 0; }
+  .tbl td { display: block; width: auto !important; border: 0; padding: 0; }
+  .tbl td[data-label] { margin-top: 10px; }
+  .tbl td[data-label]::before { content: attr(data-label); display: block; font-size: 13px; font-weight: 600;
+    color: var(--sub); margin-bottom: 1px; }
+  .short, .toc { padding: 20px 22px; }
+  .card { padding: 4px 22px; }
+}
+/* review copy only (LEGAL_NOTES): what the lawyer should look at */
+.lawyer { margin-top: 12px; background: var(--warn-bg); color: var(--warn); border-radius: 14px; padding: 12px 14px;
+  font-size: 14px; line-height: 1.5; }
+.lawyer b { display: block; font-weight: 600; margin-bottom: 2px; }
+.review { background: var(--warn-bg); color: var(--warn); border-radius: 14px; padding: 12px 16px; font-size: 14px;
+  margin: 0 0 20px; }
+
 /* gentle fade-in while scrolling (off when the visitor asks for less motion) */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
 .reveal.in { opacity: 1; transform: none; }
@@ -245,7 +310,7 @@ footer { border-top: 1px solid var(--line); padding: 64px 0 40px; font-size: 14p
 <main>
 <div class="narrow page">
 <h1>Delete your account</h1>
-<p class="updated">Unmas (by Lucjan Muco): you can delete your account and all its data at any time.</p>
+<p class="updated">You can delete your Unmas account and all its data at any time.</p>
 <div class="card">
 <section><h2>In the app</h2><p>Open Unmas → <b>Profile</b> → <b>Account and data</b> → <b>Delete account</b>, type DELETE
 and tap <b>Delete my account</b>. Everything is deleted at once. You can export your data first, on the same page.</p></section>
